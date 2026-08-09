@@ -11,6 +11,13 @@
 
 Computes the WCAG 2.x contrast ratio between two colours and reports AA/AAA pass/fail for normal and large text. Operationalises CurbCut (WCAG 2.2 AA) at design/test time. Stdlib only.
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="ContrastChecker screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
