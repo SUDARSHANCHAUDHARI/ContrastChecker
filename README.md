@@ -11,6 +11,15 @@
 
 Computes the WCAG 2.x contrast ratio between two colours and reports AA/AAA pass/fail for normal and large text. Operationalises CurbCut (WCAG 2.2 AA) at design/test time. Stdlib only.
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/ContrastChecker.git
+cd ContrastChecker
+```
+
 ## Usage
 
 ```bash
@@ -22,6 +31,10 @@ python3 contrast.py --about
 ## Requirements
 
 - Python 3 (standard library only — no dependencies)
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
