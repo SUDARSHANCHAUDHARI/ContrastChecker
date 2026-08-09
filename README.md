@@ -1,16 +1,34 @@
-# ContrastChecker
+<h1 align="center">ContrastChecker</h1>
 
-WCAG 2.x contrast ratio between two colours, with AA/AAA pass-fail for normal & large text.
-Operationalises CurbCut (WCAG 2.2 AA) at design/test time. SwiftBar/xbar plugin + CLI. Stdlib only.
+<p align="center">Computes the WCAG 2.x contrast ratio between two colours and reports AA/AAA pass/fail for normal and large text</p>
 
-## Install (SwiftBar)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/platform-macOS-000000?logo=apple" alt="macOS">
+  <img src="https://img.shields.io/badge/version-1.0-6f42c1" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
+
+Computes the WCAG 2.x contrast ratio between two colours and reports AA/AAA pass/fail for normal and large text. Operationalises CurbCut (WCAG 2.2 AA) at design/test time. Stdlib only.
+
+## Usage
+
 ```bash
-ln -sf "$PWD/contrastcheckerbar.py" \
-  "$HOME/SUDARSHAN_CODE/sudarshan_repos/Config/AILaunchers/cockpit/plugins/contrastcheckerbar.py"
+python3 contrast.py "#1a1d27" "#e8e9f0"     # report
+python3 contrast.py                          # dialog prompts for two colours
+python3 contrast.py --about
 ```
 
-## Use
-- 🎯 → **Check Contrast…** → enter foreground + background hex → dialog shows ratio + AA/AAA.
-- CLI: `python3 contrast.py "#e8e9f0" "#1a1d27"` · `--about`
+## Requirements
 
-Thresholds: AA normal ≥4.5, AA large ≥3.0, AAA normal ≥7.0, AAA large ≥4.5.
+- Python 3 (standard library only — no dependencies)
+
+## About
+
+**ContrastChecker** v1.0 — part of the SudarshanTechLabs Tools collection.
+
+Author: Sudarshan Chaudhari · Company: SudarshanTechLabs  
+© 2026 SudarshanTechLabs. All rights reserved.  
+[sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
+
+Licensed under the [MIT License](LICENSE).
