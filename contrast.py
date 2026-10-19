@@ -61,10 +61,15 @@ def report(a: str, b: str) -> str:
     return "\n".join(lines)
 
 
+def osascript(script: str, *args: str) -> subprocess.CompletedProcess:
+    # Values go in as argv, never into the script text, so typed quotes can't inject AppleScript.
+    return subprocess.run(["osascript", "-e", f"on run argv\n{script}\nend run", *args],
+                          capture_output=True, text=True)
+
+
 def ask(prompt: str, default: str) -> str:
-    script = (f'text returned of (display dialog "{prompt}" default answer "{default}" '
-              'with title "ContrastChecker")')
-    r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+    r = osascript('text returned of (display dialog (item 1 of argv) default answer (item 2 of argv) '
+                  'with title "ContrastChecker")', prompt, default)
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
@@ -81,10 +86,8 @@ def main():
     bg = ask("Background colour (hex):", "#1a1d27")
     if not bg:
         return
-    res = report(fg, bg).replace("\n", "\\n")
-    subprocess.run(["osascript", "-e",
-                    f'display dialog "{res}" with title "ContrastChecker · {fg} on {bg}" buttons {{"OK"}} default button "OK"'],
-                   check=False)
+    osascript('display dialog (item 1 of argv) with title (item 2 of argv) buttons {"OK"} default button "OK"',
+              report(fg, bg), f"ContrastChecker · {fg} on {bg}")
 
 
 if __name__ == "__main__":
