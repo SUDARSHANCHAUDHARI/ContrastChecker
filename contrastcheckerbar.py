@@ -13,7 +13,7 @@ PY = sys.executable or "/usr/bin/python3"
 
 print("🎯")
 print("---")
-print(f"Check Contrast… | shell={PY} param1={HELPER} terminal=false")
+print(f'Check Contrast… | shell="{PY}" param1="{HELPER}" terminal=false')
 print("---")
 print("About ContrastChecker")
 print("-- Version: 1.0")

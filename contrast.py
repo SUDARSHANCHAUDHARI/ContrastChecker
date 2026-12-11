@@ -11,6 +11,7 @@ Usage:
   python3 contrast.py                          # dialog prompts for two colours
   python3 contrast.py --about
 """
+import math
 import re
 import sys
 import subprocess
@@ -20,7 +21,9 @@ ABOUT = ("\n  ContrastChecker v1.0\n  Author:  Sudarshan Chaudhari\n  Company: S
 
 
 def parse_hex(s: str):
-    s = s.strip().lstrip("#")
+    s = s.strip()
+    if s.startswith("#"):
+        s = s[1:]
     if len(s) == 3:
         s = "".join(c * 2 for c in s)
     if not re.fullmatch(r"[0-9a-fA-F]{6}", s):
@@ -30,7 +33,8 @@ def parse_hex(s: str):
 
 def _lin(c: float) -> float:
     c /= 255.0
-    return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    # WCAG 2.x sRGB threshold (0.04045; the older 0.03928 gives identical results for 8-bit values).
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
 
 def luminance(rgb) -> float:
@@ -51,8 +55,10 @@ def report(a: str, b: str) -> str:
     r = ratio(c1, c2)
     def mark(ok):
         return "PASS ✅" if ok else "FAIL ❌"
+    # WCAG compares the unrounded ratio; truncate the display so 4.497 shows 4.49, not a "4.50" that FAILs.
+    shown = math.floor(r * 100 + 1e-9) / 100
     lines = [
-        f"Contrast: {r:.2f}:1",
+        f"Contrast: {shown:.2f}:1",
         f"  AA  normal (≥4.5): {mark(r >= 4.5)}",
         f"  AA  large  (≥3.0): {mark(r >= 3.0)}",
         f"  AAA normal (≥7.0): {mark(r >= 7.0)}",
