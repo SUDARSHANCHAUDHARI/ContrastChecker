@@ -17,7 +17,7 @@ import sys
 import subprocess
 
 ABOUT = ("\n  ContrastChecker v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def parse_hex(s: str):
